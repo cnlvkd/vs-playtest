@@ -1,9 +1,11 @@
 # VS playtest
 
-[Join the Abu Dhabi GP playtest · 테스터 신청 · テスター募集](https://github.com/cnlvkd/vs-playtest/issues/1)
+**English** — Pick a side in a sports poll and, if you like, leave an anonymous comment. Apply for the December private playtest in your preferred language. After applying, return in the same browser to check your status.
 
-**English** — Turn 1 or the final lap? Help test a private sports poll with optional anonymous comments. To volunteer, open the sign-up above and reply with your preferred language.
+**한국어** — 스포츠 투표에서 한쪽을 고르고 원하면 익명으로 이유를 남겨보세요. 12월 비공개 테스트에 신청한 뒤 같은 브라우저에서 승인 상태를 확인할 수 있습니다.
 
-**한국어** — 아부다비 그랑프리에서 첫 코너와 마지막 랩 중 하나를 고르는 비공개 투표 테스트입니다. 위 모집 글에 희망 언어를 적으면 참여를 신청할 수 있습니다.
+**日本語** — スポーツ投票でどちらかを選び、希望すれば匿名で理由を書けます。12月の非公開テストに申し込んだ後は、同じブラウザで承認状況を確認できます。
 
-**日本語** — アブダビGPの第1コーナーとファイナルラップ、あなたならどちら？ 限定投票テストへの参加をご希望の方は、上の募集ページでご希望の言語をお知らせください。
+[Apply in English](https://vs-platform-staging.onrender.com/playtest?lang=en&utm_source=github&utm_medium=readme&utm_campaign=vs_playtest_202612_readme_en) · [한국어로 신청](https://vs-platform-staging.onrender.com/playtest?lang=ko&utm_source=github&utm_medium=readme&utm_campaign=vs_playtest_202612_readme_ko) · [日本語で申し込む](https://vs-platform-staging.onrender.com/playtest?lang=ja&utm_source=github&utm_medium=readme&utm_campaign=vs_playtest_202612_readme_ja)
+
+[Alternative sign-up on GitHub · GitHub로 신청 · GitHubで申し込む](https://github.com/cnlvkd/vs-playtest/issues/1)
