@@ -1,0 +1,39 @@
+name: December VS playtest announcements
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the current announcement after checking it
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 13,15 2,3,4,5,6,7,10,11,12,17,18,19,25,26,27,30 12 *'
+
+permissions: {}
+
+concurrency:
+  group: vs-public-december-202612
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    if: >-
+      github.repository == 'cnlvkd/vs-playtest' &&
+      github.event.repository.private == false &&
+      github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the campaign rules
+        run: node --test scripts/playtest-campaign.test.mjs
+      - name: Check or publish the current announcement
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CAMPAIGN_PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish == true }}
+        run: node scripts/playtest-campaign.mjs
