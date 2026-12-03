@@ -33,21 +33,21 @@ const messages = {
   },
   football: {
     title: 'Spain or Argentina? An imaginary rematch',
-    en: ['Imagine a Spain–Argentina rematch. Which team would you cheer for? This VS poll asks about your pick, not a scheduled fixture.', 'Pick your team in the playtest'],
-    ko: ['스페인과 아르헨티나가 다시 만난다고 상상해 보세요. 어느 팀을 응원하시겠어요? 실제 경기 일정과는 별개인 가상 대결 투표입니다.', '테스트에서 응원할 팀 고르기'],
-    ja: ['スペインとアルゼンチンが再び対戦するとしたら、どちらを応援しますか？ 実際の試合予定とは別の、架空の対決です。', 'テストで応援するチームを選ぶ'],
+    en: ['If Spain and Argentina met again, who would win? Make your prediction, then see how other fans voted.', 'Join the playtest to predict the winner'],
+    ko: ['스페인과 아르헨티나가 다시 맞붙는다면 어느 팀이 이길까요? 승자를 예상하고 다른 팬들은 어느 팀을 골랐는지 확인해 보세요.', '테스트에 신청해 승자 예상하기'],
+    ja: ['スペインとアルゼンチンが再び対戦するとしたら、どちらが勝つと思いますか？ 勝つと思うチームを選ぶと、ほかのファンの予想も見られます。', 'テストに申し込んで勝つチームを予想する'],
   },
   reasons: {
-    title: 'What decides your pick: a player, a style, a memory?',
-    en: ['A favorite player, a style of play, or a match you remember: what tips your vote? The private VS test lets you leave an anonymous comment after choosing between Spain and Argentina.', 'Try the poll and tell us why'],
-    ko: ['좋아하는 선수, 팀의 플레이 스타일, 오래 기억에 남은 경기. 스페인과 아르헨티나 중 한 팀을 응원하게 되는 이유는 뭔가요? 비공개 테스트에서 투표하고 익명 댓글로 이유를 남겨보세요.', '내 선택과 이유 남기기'],
-    ja: ['好きな選手、プレースタイル、忘れられない試合。スペインとアルゼンチンのどちらかを応援する決め手は何ですか？ 非公開テストで投票し、匿名コメントで理由を書けます。', '一票を入れて理由を伝える'],
+    title: 'What gives Spain or Argentina the edge in an imaginary rematch?',
+    en: ['If Spain and Argentina met again, who would win? Would a player, a tactic or a past match sway your prediction? After voting, you can explain your pick in an anonymous comment.', 'Join to predict the winner and share your reason'],
+    ko: ['스페인과 아르헨티나가 다시 맞붙는다면 어느 팀이 이길까요? 선수 한 명, 전술, 예전 맞대결 중 무엇을 보고 그렇게 예상했나요? 투표한 뒤 익명 댓글로 이유를 남길 수 있어요.', '테스트에 신청해 승자와 이유 남기기'],
+    ja: ['スペインとアルゼンチンが再び対戦するとしたら、どちらが勝つと思いますか？ 選手、戦術、過去の対戦のうち、予想の決め手は何ですか？ 投票後に匿名コメントで理由を書けます。', 'テストに申し込んで勝敗予想とその理由を書く'],
   },
   languages: {
     title: 'One football poll in three languages',
-    en: ['Would you ask the question the same way in another language? Try the Spain–Argentina poll in English, Korean or Japanese. Switch languages after voting and check whether the choices still mean the same thing to you.', 'Explore the multilingual playtest'],
-    ko: ['가상 대결에서 “어느 팀을 응원하나요?”라는 질문은 다른 언어에서도 똑같이 들릴까요? 투표한 뒤 영어·한국어·일본어 화면을 바꿔 보세요. 같은 팀을 고르는 질문이 어떻게 읽히는지 비교할 수 있어요.', '다국어 테스트 체험하기'],
-    ja: ['「どちらを応援しますか？」は、ほかの言語でも同じように伝わりますか？ スペイン対アルゼンチンの投票を試したら、英語・韓国語・日本語で質問と選択肢を読み比べてみてください。', '多言語テストを試す'],
+    en: ['If Spain and Argentina met again, who would win? Vote in your language, then switch between English, Korean and Japanese. Does the question ask for the same prediction in all three?', 'Join the playtest in your language'],
+    ko: ['스페인과 아르헨티나가 다시 맞붙는다면 어느 팀이 이길까요? 투표한 뒤 영어·한국어·일본어로 질문을 읽어 보세요. 세 언어 모두 같은 예상을 묻고 있나요?', '내 언어로 테스트에 신청하기'],
+    ja: ['スペインとアルゼンチンが再び対戦するとしたら、どちらが勝つと思いますか？ 投票後に英語・韓国語・日本語に切り替えてみてください。どの言語でも同じ予想を聞かれていると感じますか？', '自分の言語でテストに申し込む'],
   },
 };
 const languages = { en: 'English', ko: '한국어', ja: '日本語' };
@@ -80,8 +80,10 @@ export function releaseFor(phase) {
 }
 
 export async function checkLanding(lang, request) {
-  const response = await request(base + '?lang=' + lang, {
-    redirect: 'error', signal: AbortSignal.timeout(12000),
+  const url = new URL(base);
+  url.search = new URLSearchParams({ lang, utm_campaign: 'qa_github_release_check' }).toString();
+  const response = await request(url.href, {
+    headers: { DNT: '1' }, redirect: 'error', signal: AbortSignal.timeout(12000),
   });
   if (response.status !== 200 || !/^text\/html\b/i.test(response.headers.get('content-type') ?? '')) {
     throw new Error('Enrollment is unavailable for ' + lang + ' (' + response.status + ').');
