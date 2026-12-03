@@ -87,6 +87,31 @@ test('preview has no writes; publishing retries create just six distinct release
   assert.equal(f.writes.length, 6);
 });
 
+test('each football invitation asks for the predicted winner of a hypothetical rematch', () => {
+  for (const phase of ['football', 'reasons', 'languages']) {
+    const {body} = releaseFor(phase);
+    assert.match(body, /If Spain and Argentina met again, who would win\?/);
+    assert.match(body, /스페인과 아르헨티나가 다시 맞붙는다면 어느 팀이 이길까요\?/);
+    assert.match(body, /スペインとアルゼンチンが再び対戦するとしたら、どちらが勝つと思いますか？/);
+    assert.doesNotMatch(body, /cheer for|응원|応援/i);
+  }
+});
+
+test('form checks are excluded from traffic in all three languages', async () => {
+  const checked = [];
+  const {run} = fixture();
+  await run({request: async (address, options) => {
+    const url = new URL(address);
+    assert.equal(url.pathname, '/playtest');
+    assert.equal(url.searchParams.get('utm_campaign'), 'qa_github_release_check');
+    assert.equal(new Headers(options.headers).get('DNT'), '1');
+    assert.equal(options.method ?? 'GET', 'GET');
+    checked.push(url.searchParams.get('lang'));
+    return enroll();
+  }});
+  assert.deepEqual(checked.sort(), ['en', 'ja', 'ko']);
+});
+
 test('collision with an unrelated release or a bare tag blocks publication', async () => {
   const f = fixture();
   const {tag, marker} = releaseFor('open');
@@ -107,7 +132,8 @@ test('private repo, wrong repo, insecure fallback or failed enrollment cannot pu
   const f = fixture();
   await assert.rejects(f.run({repository: 'someone/else'}), /independent public/);
   await assert.rejects(f.run({api: async () => response(200, {private:true})}), /verify public/);
-  await assert.rejects(f.run({publish: true, request: async url => url.endsWith('ja') ? response(401) : enroll()}), /unavailable for ja/);
+  await assert.rejects(f.run({publish: true, request: async url =>
+    new URL(url).searchParams.get('lang') === 'ja' ? response(401) : enroll()}), /unavailable for ja/);
   await assert.rejects(checkLanding('en', async (_url, opts) => {
     assert.equal(opts.redirect, 'error');
     return new Response('VS. Please sign in', {headers: {'Content-Type':'text/html'}});
