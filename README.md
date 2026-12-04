@@ -1,5 +1,7 @@
 # VS playtest
 
+[Abu Dhabi GP race card · 아부다비 GP 기록 · アブダビGPデータ](cards/abu-dhabi-grid.md)
+
 ### English
 
 Your side gets one vote. Pick between two sporting rivals or two moments in a race, see how others voted and, if you like, share your reason anonymously.
