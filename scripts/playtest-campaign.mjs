@@ -21,9 +21,9 @@ const messages = {
   },
   weekend: {
     title: 'Race weekend · Which F1 moment would you share?',
-    en: ['Imagine watching the Abu Dhabi GP with a friend who is new to F1. Would you show them the first corner or the final lap? Try the poll before Sunday’s race.', 'Try the race-weekend playtest'],
-    ko: ['F1을 처음 보는 친구와 아부다비 GP를 본다면 첫 코너와 마지막 랩 중 어떤 장면을 보여주고 싶나요? 일요일 경기 전에 골라보세요.', '주말 테스트 참여하기'],
-    ja: ['F1を初めて見る友人にアブダビGPを一場面だけ見せるなら、第1コーナーと最終ラップのどちらですか？ 日曜の決勝前に選んでみてください。', '週末のテストに参加する'],
+    en: ['Imagine watching the Abu Dhabi GP with a friend who is new to F1. Would you show them the first corner or the final lap? You can apply without an email address or account. The first 10 people to apply each day (Korea time, UTC+9) can enter right away.', 'Apply for the race-weekend playtest'],
+    ko: ['F1을 처음 보는 친구와 아부다비 GP를 본다면 첫 코너와 마지막 랩 중 어떤 장면을 보여주고 싶나요? 이메일이나 계정 없이 신청할 수 있어요. 한국시간 기준 매일 선착순 10명은 신청 직후 입장할 수 있어요.', '주말 투표 테스트 신청하기'],
+    ja: ['F1を初めて見る友人にアブダビGPを一場面だけ見せるなら、第1コーナーと最終ラップのどちらですか？ メールアドレスやアカウントは不要です。毎日、日本時間と同じ午前0時から先着10名は申し込み後すぐに参加できます。', '週末の投票テストに申し込む'],
   },
   closed: {
     title: 'After the Abu Dhabi GP invitation · December sports playtest',
@@ -71,6 +71,7 @@ export function releaseFor(phase) {
         lang, utm_source: 'github', utm_medium: 'release',
         utm_campaign: campaign + phase + '_' + lang,
       }).toString();
+      if (phase === 'weekend') url.hash = 'apply-title';
       lines.push('', '[' + invite + '](' + url.href + ')');
     }
     return lines.join('\n');

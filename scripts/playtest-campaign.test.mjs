@@ -61,6 +61,7 @@ test('six announcements have distinct language links; race wrap links to Decembe
     assert.equal(landingLinks.length, 3);
     for (const url of landingLinks) {
       assert.equal(url.pathname, '/playtest');
+      assert.equal(url.hash, phase === 'weekend' ? '#apply-title' : '');
       assert.equal(url.searchParams.get('utm_source'), 'github');
       const campaign = url.searchParams.get('utm_campaign');
       const prefix = ['open', 'weekend', 'closed'].includes(phase) ? 'vs_abudhabi' : 'vs_playtest';
@@ -72,6 +73,18 @@ test('six announcements have distinct language links; race wrap links to Decembe
   assert.equal(campaigns.size, 18);
   for (const cta of ['Join the December sports playtest', '12월 스포츠 테스트 신청하기', '12月のスポーツテストに申し込む']) {
     assert.ok(releaseFor('closed').body.includes(cta));
+  }
+});
+
+test('weekend invitations explain how to apply in each language', () => {
+  const {body} = releaseFor('weekend');
+  for (const [cta, condition] of [
+    ['Apply for the race-weekend playtest', 'The first 10 people to apply each day (Korea time, UTC+9)'],
+    ['주말 투표 테스트 신청하기', '한국시간 기준 매일 선착순 10명'],
+    ['週末の投票テストに申し込む', '毎日、日本時間と同じ午前0時から先着10名'],
+  ]) {
+    assert.ok(body.includes('[' + cta + ']('));
+    assert.ok(body.includes(condition));
   }
 });
 
